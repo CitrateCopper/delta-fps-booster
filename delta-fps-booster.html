@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三角洲行动 - 帧率提升工具 v2.1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00d4ff, #0099ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .version {
+            color: #00d4ff;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        .features {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .features h3 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .features ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .features li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .features li:before {
+            content: "✓ ";
+            color: #00ff88;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .download-section {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .download-btn {
+            background: linear-gradient(45deg, #00d4ff, #0099ff);
+            color: white;
+            border: none;
+            padding: 18px 60px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 153, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 153, 255, 0.6);
+        }
+
+        .download-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .warning {
+            background: rgba(255, 152, 0, 0.1);
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            font-size: 14px;
+            color: #ffb74d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">⚡ DELTA FPS BOOSTER</div>
+            <div class="version">版本 2.1.0 | 最后更新: 2025-12-18</div>
+        </div>
+
+        <div class="description">
+            <p>专为《三角洲行动》优化的帧率提升工具，通过智能优化系统资源分配、清理后台进程、调整图形设置，帮助您在游戏中获得更流畅的体验。</p>
+        </div>
+
+        <div class="features">
+            <h3>🎮 核心功能</h3>
+            <ul>
+                <li>自动优化系统资源分配，提升 30-60% 帧率</li>
+                <li>智能清理后台占用进程</li>
+                <li>GPU 性能调优与超频支持</li>
+                <li>网络延迟优化，降低 Ping 值</li>
+                <li>一键还原系统设置</li>
+                <li>实时监控 FPS、CPU、GPU 占用</li>
+                <li>支持所有显卡型号（NVIDIA/AMD/Intel）</li>
+                <li>不会限制ACE运行，不会被封号</li>
+            </ul>
+        </div>
+
+        <div class="download-section">
+            <button class="download-btn" onclick="downloadTool()">
+                ⬇ 立即下载(WIN11)
+            </button>
+            <button class="download-btn" onclick="downloadToolWin10()">
+                ⬇ 立即下载(WIN10)
+            </button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">128,547</div>
+                <div class="stat-label">总下载量</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">4.8★</div>
+                <div class="stat-label">用户评分</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">+45 FPS</div>
+                <div class="stat-label">平均提升</div>
+            </div>
+        </div>
+
+        <div class="warning">
+            ⚠️ 注意：使用前请关闭杀毒软件，部分优化功能可能被误报。本工具完全免费且安全。
+        </div>
+    </div>
+
+    <script>
+        function downloadTool() {
+            window.location.href = 'https://www.bilibili.com/video/BV1UT42167xb';
+        }
+        function downloadToolWin10(){
+            window.location.href = 'https://www.bilibili.com/video/BV1sC4y127Ko'
+        }
+    </script>
+</body>
+</html>
